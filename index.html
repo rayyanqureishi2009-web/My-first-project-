@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rayyan's Special ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --blue: #0077b6; --dark-blue: #023e8a; --bg: #e3f2fd; }
+        body { margin: 0; font-family: 'Poppins', sans-serif; background: var(--bg); color: #012a4a; text-align: center; overflow: hidden; }
+        .screen { height: 100vh; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+        #screen1 { display: flex; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--dark-blue); }
+        .btn { background: var(--blue); color: white; border: none; padding: 15px 30px; border-radius: 50px; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,119,182,0.3); }
+        .cake-box { position: relative; cursor: pointer; }
+        .candle { font-size: 40px; position: absolute; top: -40px; left: 50%; transform: translateX(-50%); }
+        .cake-img { font-size: 120px; transition: transform 0.5s; }
+        .env-container { display: flex; gap: 15px; margin-top: 20px; }
+        .env { font-size: 50px; cursor: pointer; transition: 0.3s; }
+        .letter-box { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin-top: 20px; width: 90%; max-width: 350px; display: none; border-left: 5px solid var(--blue); animation: slideUp 0.5s ease; }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .balloon { position: absolute; bottom: -100px; font-size: 40px; animation: floatUp 4s linear forwards; }
+        @keyframes floatUp { to { transform: translateY(-110vh); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <section id="screen1" class="screen">
+        <h1>Happy Birthday to me, Rayyan! 👑</h1>
+        <p>Check out what I created today...</p>
+        <button class="btn" onclick="startApp()">Tap to see my work</button>
+    </section>
+
+    <section id="screen2" class="screen">
+        <h2 id="cakeInstruction">Tap the candle to blow it! 🕯️</h2>
+        <div class="cake-box" id="cakeBox">
+            <div class="candle" id="candle" onclick="blowCandle()">🔥🕯️</div>
+            <div class="cake-img" id="cakeMain">🎂</div>
+            <h2 style="font-family:'Dancing Script';">Happy Birthday Rayyan</h2>
+        </div>
+    </section>
+
+    <section id="screen3" class="screen">
+        <h1>Coding Skills Showcase 💌</h1>
+        <div class="env-container">
+            <div class="env" onclick="openEnv(1)">📩</div>
+            <div class="env" onclick="openEnv(2)">📩</div>
+            <div class="env" onclick="openEnv(3)">📩</div>
+        </div>
+
+        <div id="letter1" class="letter-box">
+            <h3>Creative Mind 💡</h3>
+            <p>"Success is not just about what you accomplish, it's about what you inspire others to do."</p>
+            <p>Rayyan, keep coding and keep growing! 🚀</p>
+        </div>
+
+        <div id="letter2" class="letter-box">
+            <h3>Skills & Talent 🛠️</h3>
+            <p>This interactive page proves that Rayyan is getting better at web development every single day! 😎</p>
+        </div>
+
+        <div id="letter3" class="letter-box">
+            <h3>Future Goals 🌟</h3>
+            <p>InshAllah, Rayyan will achieve great things with this passion for technology.</p>
+            <p><b>Created by: Rayyan Qureshi ✨</b></p>
+        </div>
+    </section>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        let candleOut = false;
+
+        function startApp() {
+            music.play();
+            showScreen('screen2');
+        }
+
+        function blowCandle() {
+            document.getElementById('candle').innerHTML = '🕯️';
+            document.getElementById('cakeInstruction').innerText = "Now tap the cake to cut!";
+            candleOut = true;
+            document.getElementById('cakeMain').onclick = cutCake;
+        }
+
+        function cutCake() {
+            if(!candleOut) return;
+            document.getElementById('cakeMain').innerHTML = '🍰';
+            for(let i=0; i<15; i++) { createBalloon(); }
+            setTimeout(() => showScreen('screen3'), 3000);
+        }
+
+        function openEnv(num) {
+            document.querySelectorAll('.letter-box').forEach(l => l.style.display = 'none');
+            document.getElementById('letter' + num).style.display = 'block';
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function createBalloon() {
+            const b = document.createElement('div');
+            b.className = 'balloon';
+            b.innerText = ['🎈','⭐','🔹'][Math.floor(Math.random()*3)];
+            b.style.left = Math.random() * 100 + 'vw';
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
